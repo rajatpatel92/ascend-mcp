@@ -1,6 +1,6 @@
 # Ascend MCP Server  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A Model Context Protocol (MCP) server designed to bridge Large Language Models (LLMs) with **Ascend**, a self-hosted personal portfolio manager. This server allows AI tools (like Claude, Cursor, Zed, etc.) to query real-time market data, analyze portfolio allocations, read holdings and historical transaction sheets, track dividends, and record activities directly within your portfolio.
+A Model Context Protocol (MCP) server designed to bridge Large Language Models (LLMs) with **[Ascend](https://github.com/rajatpatel92/ascend)** ([Live Demo](https://ascend-demo.air0.net)), a self-hosted personal portfolio manager. This server allows AI tools (like Claude, Cursor, Zed, etc.) to query real-time market data, analyze portfolio allocations, read holdings and historical transactions, inspect accounts and platforms, track dividends, and record activities directly within your portfolio.
 
 ---
 
@@ -50,10 +50,12 @@ The Ascend MCP server exposes a rich suite of portfolio intelligence tools:
 | :--- | :--- | :--- | :--- |
 | **`get_market_data`** | Search for a financial symbol (stock, ETF) and get its real-time or historical market pricing data. | `symbol` (e.g., `AAPL`, `VFV.TO`) | None |
 | **`get_portfolio_performance`** | Get portfolio performance history, tracking total net asset value (NAV), market value, and dividend distributions over time. | None | `range` (`1M`, `3M`, `6M`, `1Y`, `YTD`, `ALL` - default: `1Y`), `currency` (default: `CAD`) |
-| **`add_activity`** | Add a new investment transaction/activity sheet directly to the portfolio. | `symbol`, `type`, `date`, `quantity`, `price`, `currency`, `platformId` | `fee` (default: `0`), `accountId`, `name` |
+| **`add_activity`** | Add a new investment transaction/activity directly to the portfolio. | `symbol`, `type`, `date`, `quantity`, `price`, `currency`, `platformId` | `fee` (default: `0`), `accountId`, `name` |
 | **`get_holdings`** | Get the current raw share quantity held in the portfolio for a specific investment symbol. | `symbol` | None |
-| **`list_activities`** | Retrieve the log of recent transactions and historical activities across all portfolios. | None | None |
+| **`list_activities`** | Retrieve recent portfolio activities/transactions across accounts with optional pagination. | None | `limit`, `offset` |
 | **`get_holdings_data`** | Retrieve detailed holding analysis for a symbol, including average purchase cost, current unrealized gains, and account allocation. | `symbol` | None |
+| **`get_platforms`** | List all available brokerage platforms and institutions configured in Ascend. | None | None |
+| **`get_accounts`** | List all available investment accounts configured in Ascend, optionally filtered by platform. | None | `platformId` (optional platform UUID) |
 
 ---
 
@@ -199,7 +201,7 @@ To use this server with the official Anthropic Claude Desktop client, append thi
     "ascend-mcp": {
       "command": "node",
       "args": [
-        "/Users/rajat/Repositories/ascend-mcp/build/index.js"
+        "/path/to/ascend-mcp/build/index.js"
       ],
       "env": {
         "PORTFOLIO_API_URL": "http://localhost:3000/api",
@@ -231,7 +233,7 @@ To use Ascend MCP in Cursor:
 3. Fill in the fields:
    - **Name**: `Ascend`
    - **Type**: Choose `command` (for stdio) or `SSE` (if containerized).
-   - **Command** (for stdio mode): `node /Users/rajat/Repositories/ascend-mcp/build/index.js`
+   - **Command** (for stdio mode): `node /path/to/ascend-mcp/build/index.js`
    - **URL** (for SSE mode): `http://localhost:3001/sse`
 4. Click **Save** and verify the green status light indicating a successful session initialize connection!
 
